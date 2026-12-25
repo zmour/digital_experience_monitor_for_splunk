@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "Digital Experience Monitor for Splunk",
+    "id": {
+      "group": null,
+      "name": "digital_experience_monitor_for_splunk",
+      "version": "1.0.0"
+    },
+    "author": [
+      {
+        "name": "Ali Zemour",
+        "email": "ali.zemour@gmail.com",
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "Is work comfortable on your Windows devices? Boot and logon time, crashes, freezes, blue screens, Wi-Fi and slow hardware, from the Universal Forwarder that you already have.",
+    "classification": {
+      "intendedAudience": "Security, IT Operations",
+      "categories": [
+        "Security, Fraud & Compliance"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}

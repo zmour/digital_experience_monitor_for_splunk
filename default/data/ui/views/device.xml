@@ -1,0 +1,557 @@
+<dashboard version="2" theme="dark">
+    <label>Device</label>
+    <description>Everything that a person felt on this device. Useful when they call the service desk.</description>
+    <definition><![CDATA[
+{
+  "title": "One device",
+  "description": "Everything that a person felt on this device. Useful when they call the service desk.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/apps_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/apps",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/speed_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/speed",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/device_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/device",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/icons/app_client.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## One device\nEverything that a person felt on this device. Useful when they call the service desk.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Device": {
+            "width": 170
+          },
+          "State": {
+            "rowBackgroundColors": "> table | seriesByName(\"State\") | matchValue(bg_state)",
+            "rowColors": "> table | seriesByName(\"State\") | matchValue(fg_state)"
+          },
+          "What hurts": {
+            "width": 380
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "card"
+      },
+      "title": "Score",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_state": [
+          {
+            "match": "Good",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Fair",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Poor",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_state": [
+          {
+            "match": "Good",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Fair",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Poor",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_10": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked"
+      },
+      "dataSources": {
+        "primary": "time"
+      },
+      "title": "Events"
+    },
+    "viz_11": {
+      "type": "splunk.line",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "yAxisMin": 0,
+        "yAxisMax": 100,
+        "seriesColors": [
+          "#38BDF8"
+        ]
+      },
+      "dataSources": {
+        "primary": "cpu"
+      },
+      "title": "CPU (%)"
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Time": {
+            "width": 150
+          },
+          "Device": {
+            "width": 170
+          },
+          "Kind": {
+            "rowBackgroundColors": "> table | seriesByName(\"Kind\") | matchValue(bg_kind)",
+            "rowColors": "> table | seriesByName(\"Kind\") | matchValue(fg_kind)"
+          },
+          "Detail": {
+            "width": 520
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Timeline",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_kind": [
+          {
+            "match": "Blue screen",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Crash",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Sudden restart",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Freeze",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Wi-Fi failure",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Slow start",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Boot",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Logon",
+            "value": "#1E4A66"
+          }
+        ],
+        "fg_kind": [
+          {
+            "match": "Blue screen",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Crash",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Sudden restart",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Freeze",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Wi-Fi failure",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Slow start",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Boot",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Logon",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "card": {
+      "type": "ds.search",
+      "name": "card",
+      "options": {
+        "query": "| inputlookup dx_devices\n| where like(device,replace(lower($dev|s$),\"[*]\",\"%\"))\n| sort 3 score\n| table device state score problems boot_s logon_s crash hang stop restart wifi cpu mem disk_ms\n| rename device AS \"Device\", state AS \"State\", score AS \"Score\", problems AS \"What hurts\", boot_s AS \"Boot (s)\", logon_s AS \"Logon (s)\", crash AS \"Crashes\", hang AS \"Freezes\", stop AS \"Blue screens\", restart AS \"Sudden restarts\", wifi AS \"Wi-Fi failures\", cpu AS \"CPU (%)\", mem AS \"Free memory (MB)\", disk_ms AS \"Disk (ms)\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`dx_events`\n| where like(device,replace(lower($dev|s$),\"[*]\",\"%\"))",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "time": {
+      "type": "ds.chain",
+      "name": "time",
+      "options": {
+        "extend": "base",
+        "query": "| timechart count by kind"
+      }
+    },
+    "cpu": {
+      "type": "ds.search",
+      "name": "cpu",
+      "options": {
+        "query": "`dx_index` sourcetype=\"Perfmon:DX_Cpu\"\n| eval device=lower(mvindex(split(host,\".\"),0)), v=tonumber(Value)\n| where like(device,replace(lower($dev|s$),\"[*]\",\"%\"))\n| timechart avg(v) as CPU",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| sort 300 - _time\n| eval time=strftime(_time,\"%Y-%m-%d %H:%M:%S\"), detail=case(kind=\"Boot\",\"Boot in \".boot_s.\" s\",kind=\"Logon\",\"Group policies in \".logon_s.\" s for \".user,kind=\"Crash\",app.\" \".app_ver.\", module \".module,kind=\"Freeze\",app.\" \".app_ver,kind=\"Slow start\",app.\" took \".round(slow_ms/1000,1).\" s\",kind=\"Wi-Fi failure\",\"Network \".ssid,true(),\"\")\n| table time device kind detail\n| rename time AS \"Time\", device AS \"Device\", kind AS \"Kind\", detail AS \"Detail\""
+      }
+    }
+  },
+  "inputs": {
+    "in_dev": {
+      "type": "input.text",
+      "title": "Device",
+      "options": {
+        "token": "dev",
+        "defaultValue": "*"
+      }
+    },
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "dev": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-7d@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1098,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 171,
+          "y": 14,
+          "w": 159,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 338,
+          "y": 14,
+          "w": 175,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 521,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 639,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 310,
+          "w": 690,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 310,
+          "w": 700,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 624,
+          "w": 1400,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_dev",
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

@@ -1,0 +1,427 @@
+<dashboard version="2" theme="dark">
+    <label>Boot and logon</label>
+    <description>Time before a person can work. Boot: until the desktop is quiet. Logon: time spent on the group policies.</description>
+    <definition><![CDATA[
+{
+  "title": "Boot and logon",
+  "description": "Time before a person can work. Boot: until the desktop is quiet. Logon: time spent on the group policies.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/apps_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/apps",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/speed_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/speed",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/device_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/device",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/digital_experience_monitor_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/digital_experience_monitor_for_splunk/icons/app_clock.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Boot and logon\nTime before a person can work. Boot: until the desktop is quiet. Logon: time spent on the group policies.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.line",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "nullValueDisplay": "connect",
+        "seriesColorsByField": {
+          "Boot": "#38BDF8",
+          "Logon": "#F8BE34"
+        }
+      },
+      "dataSources": {
+        "primary": "time"
+      },
+      "title": "Average by hour (s)"
+    },
+    "viz_10": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0369A1"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "dist"
+      },
+      "title": "Boot time"
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Device": {
+            "width": 170
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "boots"
+      },
+      "title": "Slowest boots",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Device": {
+            "width": 170
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "logons"
+      },
+      "title": "Slowest logons",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`dx_events`\n| where in(kind,\"Boot\",\"Logon\")\n| eval s=if(kind=\"Boot\",boot_s,tonumber(logon_s))\n| table _time kind device user s",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "time": {
+      "type": "ds.chain",
+      "name": "time",
+      "options": {
+        "extend": "base",
+        "query": "| timechart span=1h avg(s) by kind"
+      }
+    },
+    "dist": {
+      "type": "ds.chain",
+      "name": "dist",
+      "options": {
+        "extend": "base",
+        "query": "| where kind=\"Boot\"\n| eval range=case(s<30,\"1. under 30 s\",s<60,\"2. 30 to 60 s\",s<90,\"3. 60 to 90 s\",s<180,\"4. 90 s to 3 min\",true(),\"5. over 3 min\")\n| stats count as boots by range\n| table range boots"
+      }
+    },
+    "boots": {
+      "type": "ds.chain",
+      "name": "boots",
+      "options": {
+        "extend": "base",
+        "query": "| where kind=\"Boot\"\n| stats avg(s) as boot_s max(s) as worst count as n by device\n| eval boot_s=round(boot_s)\n| sort 100 - boot_s\n| table device boot_s worst n\n| rename device AS \"Device\", boot_s AS \"Boot (s)\", worst AS \"Worst\", n AS \"N\""
+      }
+    },
+    "logons": {
+      "type": "ds.chain",
+      "name": "logons",
+      "options": {
+        "extend": "base",
+        "query": "| where kind=\"Logon\"\n| stats avg(s) as logon_s max(s) as worst count as n by user device\n| eval logon_s=round(logon_s)\n| sort 100 - logon_s\n| table user device logon_s worst n\n| rename user AS \"User\", device AS \"Device\", logon_s AS \"Logon (s)\", worst AS \"Worst\", n AS \"N\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-7d@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 934,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 171,
+          "y": 14,
+          "w": 159,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 338,
+          "y": 14,
+          "w": 175,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 521,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 639,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 690,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 480,
+          "w": 700,
+          "h": 420
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
