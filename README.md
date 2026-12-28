@@ -40,3 +40,17 @@ The searches look in these indexes. Change the macro in Settings, Advanced searc
 ## License
 
 Apache-2.0. Bundled libraries keep their own license.
+
+## Screenshots
+
+The values are samples.
+
+![Overview](.github/screenshots/1_overview.png)
+
+![Apps](.github/screenshots/2_apps.png)
+
+![Device](.github/screenshots/3_device.png)
+
+![Speed](.github/screenshots/4_speed.png)
+
+![Guide](.github/screenshots/5_guide.png)
